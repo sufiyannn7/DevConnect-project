@@ -1,0 +1,453 @@
+{
+  "info": {
+    "name": "DevConnect Group C API",
+    "description": "DevConnect Group C API requests for Developer and Project endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "developerId",
+      "value": "1"
+    },
+    {
+      "key": "memberDeveloperId",
+      "value": "2"
+    },
+    {
+      "key": "projectId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            }
+          }
+        },
+        {
+          "name": "Service Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "status"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Developers",
+      "item": [
+        {
+          "name": "Create Developer (Owner)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const data = pm.response.json();",
+                  "    pm.collectionVariables.set('developerId', data.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Aarav Sharma\",\n  \"email\": \"aarav.sharma@example.com\",\n  \"phoneNumber\": \"9876543210\",\n  \"bio\": \"Backend Java and Spring Boot engineer\",\n  \"city\": \"Bengaluru\",\n  \"yearsOfExperience\": 4.5,\n  \"githubUrl\": \"https://github.com/aarav\",\n  \"linkedInUrl\": \"https://linkedin.com/in/aarav\",\n  \"skills\": [\"Java\", \"Spring Boot\", \"PostgreSQL\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/developers",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "developers"]
+            }
+          }
+        },
+        {
+          "name": "Create Developer (Member)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const data = pm.response.json();",
+                  "    pm.collectionVariables.set('memberDeveloperId', data.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Meera Nair\",\n  \"email\": \"meera.nair@example.com\",\n  \"phoneNumber\": \"9876543211\",\n  \"bio\": \"Full-stack engineer working with React and Spring\",\n  \"city\": \"Mumbai\",\n  \"yearsOfExperience\": 3.0,\n  \"githubUrl\": \"https://github.com/meera\",\n  \"linkedInUrl\": \"https://linkedin.com/in/meera\",\n  \"skills\": [\"Java\", \"React\", \"TypeScript\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/developers",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "developers"]
+            }
+          }
+        },
+        {
+          "name": "List All Developers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/developers",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "developers"]
+            }
+          }
+        },
+        {
+          "name": "Get Developer By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/developers/{{developerId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "developers", "{{developerId}}"]
+            }
+          }
+        },
+        {
+          "name": "Replace Developer (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Aarav Sharma\",\n  \"email\": \"aarav.sharma@example.com\",\n  \"phoneNumber\": \"9876543210\",\n  \"bio\": \"Senior Java and Distributed Systems Engineer\",\n  \"city\": \"Hyderabad\",\n  \"yearsOfExperience\": 5.5,\n  \"githubUrl\": \"https://github.com/aarav-dev\",\n  \"linkedInUrl\": \"https://linkedin.com/in/aarav-dev\",\n  \"skills\": [\"Java\", \"Spring Boot\", \"Kubernetes\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/developers/{{developerId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "developers", "{{developerId}}"]
+            }
+          }
+        },
+        {
+          "name": "Partial Update Developer (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bio\": \"Updated backend bio\",\n  \"city\": null\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/developers/{{developerId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "developers", "{{developerId}}"]
+            }
+          }
+        },
+        {
+          "name": "Search Developers By Skill (Match)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/developers/search?skill=java",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "developers", "search"],
+              "query": [
+                {
+                  "key": "skill",
+                  "value": "java"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Developers By Skill (No Match)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/developers/search?skill=UnknownSkill",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "developers", "search"],
+              "query": [
+                {
+                  "key": "skill",
+                  "value": "UnknownSkill"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Unknown Developer (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/developers/999999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "developers", "999999"]
+            }
+          }
+        },
+        {
+          "name": "Create Duplicate Developer (409 Conflict)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Duplicate User\",\n  \"email\": \"aarav.sharma@example.com\",\n  \"phoneNumber\": \"9876543210\",\n  \"bio\": \"Triggers 409 Conflict\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/developers",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "developers"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "item": [
+        {
+          "name": "Create Project",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const data = pm.response.json();",
+                  "    pm.collectionVariables.set('projectId', data.projectId);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectTitle\": \"DevConnect Hub\",\n  \"projectDescription\": \"Collaboration platform connecting developers and projects\",\n  \"gitHubUrl\": \"https://github.com/devconnect/hub\",\n  \"ownerId\": {{developerId}},\n  \"memberIds\": [{{memberDeveloperId}}],\n  \"techStack\": [\"Java\", \"Docker\", \"PostgreSQL\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/projects",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "projects"]
+            }
+          }
+        },
+        {
+          "name": "List All Projects",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/projects",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "projects"]
+            }
+          }
+        },
+        {
+          "name": "Get Project By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/projects/{{projectId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "projects", "{{projectId}}"]
+            }
+          }
+        },
+        {
+          "name": "Replace Project (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectTitle\": \"DevConnect Hub v2\",\n  \"projectDescription\": \"Full replacement of project metadata and stack\",\n  \"gitHubUrl\": \"https://github.com/devconnect/hub-v2\",\n  \"ownerId\": {{developerId}},\n  \"memberIds\": [{{memberDeveloperId}}],\n  \"techStack\": [\"Java\", \"Docker\", \"Redis\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/projects/{{projectId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "projects", "{{projectId}}"]
+            }
+          }
+        },
+        {
+          "name": "Partial Update Project (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectDescription\": \"Patched project description only\",\n  \"gitHubUrl\": null\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/projects/{{projectId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "projects", "{{projectId}}"]
+            }
+          }
+        },
+        {
+          "name": "Search Projects By Skill (Match)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/projects/search?skill=docker",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "projects", "search"],
+              "query": [
+                {
+                  "key": "skill",
+                  "value": "docker"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Projects By Skill (No Match)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/projects/search?skill=UnknownTech",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "projects", "search"],
+              "query": [
+                {
+                  "key": "skill",
+                  "value": "UnknownTech"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Projects By Developer ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/projects/developer/{{developerId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "projects", "developer", "{{developerId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Unknown Project (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/projects/999999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "projects", "999999"]
+            }
+          }
+        },
+        {
+          "name": "Create Duplicate Project Title For Owner (409 Conflict)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectTitle\": \"DevConnect Hub v2\",\n  \"projectDescription\": \"Duplicate title for same owner\",\n  \"ownerId\": {{developerId}}\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/projects",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "projects"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
